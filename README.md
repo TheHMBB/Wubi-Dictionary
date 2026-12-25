@@ -2,7 +2,7 @@
 
 一个有人维护的五笔词组表——维护它的是拼音社区。
 
-五笔用户越来越少，几乎没有人像维护拼音词库那样持续维护五笔词库，新词只能靠自己一个个攢。本项目换个思路：**借用白霜拼音（[gaboolic/rime-frost](https://github.com/gaboolic/rime-frost)）持续更新的词条与词频，按 86 五笔词组取码规则自动生成五笔词组表**，每月由 GitHub Actions 自动同步上游、重新生成、发布新版。
+五笔用户越来越少，几乎没有人像维护拼音词库那样持续维护五笔词库，新词只能靠自己一个个攢。本项目换个思路：**借用白霜拼音（[gaboolic/rime-frost](https://github.com/gaboolic/rime-frost)）持续更新的词条与词频，按 86 五笔词组取码规则自动生成五笔词组表**，每三天由 GitHub Actions 自动同步上游、重新生成、发布新版。
 
 ## 内容
 
@@ -35,7 +35,7 @@
 
 ## 更新机制
 
-GitHub Actions 每月 1 日自动运行（也可手动触发）：拉取白霜拼音最新词库 → 重新生成 → 与上一版对比 → 有变化才提交并发布 Release，说明中列出新增/移除词数与新词举例。当前版本对应的上游提交记录在 `.upstream-commit`。
+GitHub Actions 每三天自动运行一次（也可手动触发）：拉取白霜拼音最新词库 → 重新生成 → 与上一版对比 → 有变化才提交并发布 Release，说明中列出新增/移除词数与新词举例。当前版本对应的上游提交记录在 `.upstream-commit`。
 
 ## 仓库结构
 
@@ -43,7 +43,7 @@ GitHub Actions 每月 1 日自动运行（也可手动触发）：拉取白霜�
 - `scripts/build_wubi_frost.py` — 转换脚本（过滤规则、规模、权重映射都在这里）
 - `data/char_codes.tsv` — 86 五笔单字主码表（70,981 字）
 - `data/existing_words.txt` — 现有五笔词库已收录词条，生成时排除
-- `.github/workflows/update.yml` — 每月自动更新流水线
+- `.github/workflows/update.yml` — 每三天自动更新流水线
 
 ## 授权与致谢
 
