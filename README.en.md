@@ -35,6 +35,10 @@ Rollback: delete `wubi86_frost.dict.yaml`, remove `import_tables` from the main 
 
 Try a few new words to verify: `watc` 人工智能 (artificial intelligence), `ukxg` 产品经理 (product manager), `qtmy` 银行账户 (bank account), `gygc` 开放平台 (open platform), `caju` 通勤时间 (commute time). About half of the new words share codes with existing entries and carry lower weights, so they may not be the first candidate — that is by design.
 
+## Hands-free updates (Windows)
+
+`tools/update-wubi-dict.ps1` silently checks for and applies dictionary updates at logon: it compares the dictionary file version on GitHub, and only when changed downloads, validates, backs up the old file, replaces it, and redeploys via `WeaselDeployer.exe /deploy`. With no update or on any error it writes one log line (`wubi-dict-updater.log` in the Rime directory) and exits. Put the script anywhere and create a logon-triggered, hidden Task Scheduler task for it.
+
 ## Update mechanism
 
 GitHub Actions runs every three days (manual dispatch also available): pull the latest Rime Frost dictionaries → regenerate → compare with the previous version → only commit and publish a Release when something changed, with added/removed counts and examples of new words in the notes. The upstream commit behind the current version is recorded in `.upstream-commit`.
