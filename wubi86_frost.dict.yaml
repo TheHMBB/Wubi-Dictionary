@@ -8,7 +8,7 @@
 # 删除本文件并去掉主表 import_tables 即可回滚。
 ---
 name: wubi86_frost
-version: "20261226"
+version: "20261225"
 sort: by_weight
 columns:
   - text
