@@ -39,6 +39,12 @@
 
 `tools/update-wubi-dict.ps1` 可在开机登录时静默检查并更新词库：比对 GitHub 上词库文件版本，有更新才下载、验证、备份旧版、替换并调用 `WeaselDeployer.exe /deploy` 静默重新部署；无更新或出错只写一行日志（Rime 目录 `wubi-dict-updater.log`）后退出。把脚本放任意目录，用任务计划程序建一个登录触发、隐藏窗口运行的任务即可。
 
+## 懒人更新（Android）
+
+手机端可以用作者维护的 [Trime fork 版](https://github.com/TheHMBB/trime/releases)：内置「自动更新词库」，默认订阅本仓库的 `wubi86_frost.dict.yaml`，开启后按间隔自动下载、验证、备份、替换并重新部署，不用手动拷文件；也可以改填任意 https 的 `.dict.yaml` 地址更新其他词库。该功能默认关闭，代码开源可审计，目前在 bai2 系列 pre-release 测试版中，正式版发布后即为默认下载版。fork 版还加了图片剪贴板、截图暂存提示等贴近主流输入法习惯的功能。
+
+注意：fork 版与官方 Trime 签名不同，不能覆盖安装。安装前请先备份 Rime 用户目录，卸载官方版后再装 fork 版。
+
 ## 更新机制
 
 GitHub Actions 每三天自动运行一次（也可手动触发）：拉取白霜拼音最新词库 → 重新生成 → 与上一版对比 → 有变化才提交并发布 Release，说明中列出新增/移除词数与新词举例。当前版本对应的上游提交记录在 `.upstream-commit`。

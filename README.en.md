@@ -39,6 +39,12 @@ Try a few new words to verify: `watc` 人工智能 (artificial intelligence), `u
 
 `tools/update-wubi-dict.ps1` silently checks for and applies dictionary updates at logon: it compares the dictionary file version on GitHub, and only when changed downloads, validates, backs up the old file, replaces it, and redeploys via `WeaselDeployer.exe /deploy`. With no update or on any error it writes one log line (`wubi-dict-updater.log` in the Rime directory) and exits. Put the script anywhere and create a logon-triggered, hidden Task Scheduler task for it.
 
+## Hands-free updates (Android)
+
+On Android, the author's [Trime fork](https://github.com/TheHMBB/trime/releases) has built-in dictionary auto-update: it subscribes to this repository's `wubi86_frost.dict.yaml` by default and, once enabled, downloads, validates, backs up, replaces, and redeploys on a schedule — no manual file copying. You can also point it at any https `.dict.yaml` URL to update other dictionaries. The feature is off by default and the code is open source for auditing; it currently ships in the bai2 pre-release builds and will be in the default download once the stable release is out. The fork also adds image clipboard, screenshot prompts, and other touches familiar from mainstream keyboards.
+
+Note: the fork is signed differently from official Trime and cannot install over it. Back up your Rime user directory first, uninstall the official build, then install the fork.
+
 ## Update mechanism
 
 GitHub Actions runs every three days (manual dispatch also available): pull the latest Rime Frost dictionaries → regenerate → compare with the previous version → only commit and publish a Release when something changed, with added/removed counts and examples of new words in the notes. The upstream commit behind the current version is recorded in `.upstream-commit`.
