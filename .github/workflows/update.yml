@@ -2,8 +2,8 @@ name: Update dictionary
 
 on:
   schedule:
-    # Monthly, 1st day 02:00 UTC (10:00 Asia/Taipei)
-    - cron: "0 2 1 * *"
+    # Every 3 days, 02:00 UTC (10:00 Asia/Taipei)
+    - cron: "0 2 */3 * *"
   workflow_dispatch:
 
 permissions:
