@@ -1,5 +1,7 @@
 # Wubi Dictionary（五笔词组补充表）
 
+简体中文 | [繁體中文](README.zh-TW.md) | [English](README.en.md)
+
 一个有人维护的五笔词组表——维护它的是拼音社区。
 
 五笔用户越来越少，几乎没有人像维护拼音词库那样持续维护五笔词库，新词只能靠自己一个个攢。本项目换个思路：**借用白霜拼音（[gaboolic/rime-frost](https://github.com/gaboolic/rime-frost)）持续更新的词条与词频，按 86 五笔词组取码规则自动生成五笔词组表**，每三天由 GitHub Actions 自动同步上游、重新生成、发布新版。
