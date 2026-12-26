@@ -41,7 +41,7 @@
 
 ## 懒人更新（Android）
 
-手机端可以用作者维护的 [Trime fork 版](https://github.com/TheHMBB/trime/releases)：内置「自动更新词库」，默认订阅本仓库的 `wubi86_frost.dict.yaml`，开启后按间隔自动下载、验证、备份、替换并重新部署，不用手动拷文件；也可以改填任意 https 的 `.dict.yaml` 地址更新其他词库。该功能默认关闭，代码开源可审计，目前在 bai2 系列 pre-release 测试版中，正式版发布后即为默认下载版。fork 版还加了图片剪贴板、截图暂存提示等贴近主流输入法习惯的功能。
+手机端可以用作者维护的 [Trime fork 版](https://github.com/TheHMBB/trime/releases)：内置「自动更新词库」，默认订阅本仓库的 `wubi86_frost.dict.yaml`，开启后按间隔自动下载、验证、备份、替换并重新部署，不用手动拷文件；也可以改填任意 https 的 `.dict.yaml` 地址更新其他词库。该功能默认关闭，代码开源可审计，正式版已发布，v3.3.14-bai2 为 Latest 正式版，即为默认下载版。fork 版还加了图片剪贴板、截图暂存提示等贴近主流输入法习惯的功能。
 
 注意：fork 版与官方 Trime 签名不同，不能覆盖安装。安装前请先备份 Rime 用户目录，卸载官方版后再装 fork 版。
 
