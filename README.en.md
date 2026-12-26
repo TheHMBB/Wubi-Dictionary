@@ -41,7 +41,7 @@ Try a few new words to verify: `watc` 人工智能 (artificial intelligence), `u
 
 ## Hands-free updates (Android)
 
-On Android, the author's [Trime fork](https://github.com/TheHMBB/trime/releases) has built-in dictionary auto-update: it subscribes to this repository's `wubi86_frost.dict.yaml` by default and, once enabled, downloads, validates, backs up, replaces, and redeploys on a schedule — no manual file copying. You can also point it at any https `.dict.yaml` URL to update other dictionaries. The feature is off by default and the code is open source for auditing; it currently ships in the bai2 pre-release builds and will be in the default download once the stable release is out. The fork also adds image clipboard, screenshot prompts, and other touches familiar from mainstream keyboards.
+On Android, the author's [Trime fork](https://github.com/TheHMBB/trime/releases) has built-in dictionary auto-update: it subscribes to this repository's `wubi86_frost.dict.yaml` by default and, once enabled, downloads, validates, backs up, replaces, and redeploys on a schedule — no manual file copying. You can also point it at any https `.dict.yaml` URL to update other dictionaries. The feature is off by default and the code is open source for auditing; the stable release is out — v3.3.14-bai2 is the Latest release and the default download. The fork also adds image clipboard, screenshot prompts, and other touches familiar from mainstream keyboards.
 
 Note: the fork is signed differently from official Trime and cannot install over it. Back up your Rime user directory first, uninstall the official build, then install the fork.
 
