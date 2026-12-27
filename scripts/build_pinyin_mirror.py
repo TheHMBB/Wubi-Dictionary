@@ -20,6 +20,7 @@ import json
 import os
 import shutil
 import sys
+import time
 
 # (upstream path, repo path, minimum entry lines)
 PINYIN_FILES = [
@@ -112,11 +113,36 @@ def main() -> int:
         })
         print(f"mirrored {repo_rel} ({len(data)} bytes)")
 
-    manifest = {
-        "version": args.version,
-        "upstream_commit": upstream_commit,
-        "files": manifest_files,
-    }
+    # Anti-rollback header: Trime rejects a manifest older than
+    # the last one it accepted, or past its expiry, so a replayed
+    # old signed manifest cannot downgrade dictionaries. When the
+    # files are unchanged and the existing manifest is nowhere
+    # near expiry, keep its header verbatim: re-issuing every run
+    # would churn a commit (and a release) every three days for
+    # no dictionary change. Renewal happens on file change, on
+    # legacy manifests without the header, or within 30 days of
+    # expiry.
+    now = int(time.time())
+    existing = {}
+    if os.path.exists("manifest.json"):
+        try:
+            existing = json.load(open("manifest.json", encoding="utf-8"))
+        except (ValueError, OSError):
+            existing = {}
+    same_files = existing.get("files") == manifest_files
+    expires_at = existing.get("expires_at", 0)
+    if same_files and expires_at > now + 30 * 24 * 3600:
+        manifest = existing
+        print("manifest unchanged; keeping existing issue/expiry")
+    else:
+        manifest = {
+            "version": args.version,
+            "issued_at": now,
+            "expires_at": now + 90 * 24 * 3600,
+            "key_id": "bai1",
+            "upstream_commit": upstream_commit,
+            "files": manifest_files,
+        }
     with open("manifest.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
         f.write("\n")
