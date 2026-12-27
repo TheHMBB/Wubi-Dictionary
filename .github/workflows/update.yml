@@ -14,10 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout this repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.2.2
 
       - name: Checkout rime-frost (dictionary data only)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.2.2
         with:
           repository: gaboolic/rime-frost
           path: rime-frost
@@ -108,7 +108,7 @@ jobs:
         env:
           DICT_SIGNING_KEY: ${{ secrets.DICT_SIGNING_KEY }}
         run: |
-          pip install --quiet cryptography
+          pip install --quiet cryptography==44.0.0
           python3 scripts/sign_dict.py wubi86_frost.dict.yaml manifest.json
 
       - name: Commit and release
