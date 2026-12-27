@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Sign wubi86_frost.dict.yaml with the maintainer ECDSA P-256 key.
+"""Sign dictionary files with the maintainer ECDSA P-256 key.
 
 The private key PEM comes from the DICT_SIGNING_KEY environment variable
-(GitHub Actions secret). Writes wubi86_frost.dict.yaml.sig containing the
-base64-encoded DER signature over the exact dictionary bytes; Trime
-verifies it with the embedded public key before applying an update.
+(GitHub Actions secret). For each path argument (default:
+wubi86_frost.dict.yaml) writes <path>.sig containing the base64-encoded
+DER signature over the exact file bytes; Trime verifies it with the
+embedded public key before applying an update. manifest.json is signed
+the same way, which transitively covers every file hash it lists.
 """
 
 import base64
@@ -14,9 +16,6 @@ import sys
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 
-DICT_PATH = "wubi86_frost.dict.yaml"
-SIG_PATH = DICT_PATH + ".sig"
-
 
 def main() -> int:
     pem = os.environ.get("DICT_SIGNING_KEY", "")
@@ -24,11 +23,13 @@ def main() -> int:
         print("DICT_SIGNING_KEY is not set", file=sys.stderr)
         return 1
     key = serialization.load_pem_private_key(pem.encode(), password=None)
-    data = open(DICT_PATH, "rb").read()
-    signature = key.sign(data, ec.ECDSA(hashes.SHA256()))
-    with open(SIG_PATH, "w", encoding="ascii") as f:
-        f.write(base64.b64encode(signature).decode() + "\n")
-    print(f"signed {DICT_PATH} ({len(data)} bytes) -> {SIG_PATH}")
+    paths = sys.argv[1:] or ["wubi86_frost.dict.yaml"]
+    for path in paths:
+        data = open(path, "rb").read()
+        signature = key.sign(data, ec.ECDSA(hashes.SHA256()))
+        with open(path + ".sig", "w", encoding="ascii") as f:
+            f.write(base64.b64encode(signature).decode() + "\n")
+        print(f"signed {path} ({len(data)} bytes) -> {path}.sig")
     return 0
 
 
