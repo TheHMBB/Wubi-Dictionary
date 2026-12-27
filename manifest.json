@@ -1,5 +1,8 @@
 {
   "version": "20261227",
+  "issued_at": 1798365705,
+  "expires_at": 1806141705,
+  "key_id": "bai1",
   "upstream_commit": "bd804bd6bc95c02b3b3dcc6e2018725841f13992",
   "files": [
     {
