@@ -41,17 +41,19 @@
 
 ## 懶人更新（Android）
 
-手機端可以用作者維護的 [Trime fork 版](https://github.com/TheHMBB/trime/releases)：內置「自動更新詞庫」，預設訂閱本倉庫的 `wubi86_frost.dict.yaml`，開啟後按間隔自動下載、驗證、備份、替換並重新部署，不用手動拷文件；也可以改填任意 https 的 `.dict.yaml` 地址更新其他詞庫。該功能預設關閉，代碼開源可審計，正式版已發布，v3.3.14-bai2 為 Latest 正式版，即為預設下載版。fork 版還加了圖片剪貼板、截圖暫存提示等貼近主流輸入法習慣的功能。
+手機端可以用作者維護的 [Trime fork 版](https://github.com/TheHMBB/trime/releases)：內置「自動更新詞庫」，開啟後按間隔經簽名清單（`manifest.json`，強制簽名驗證）自動更新內置詞庫——五筆補充表與白霜拼音詞庫（`pinyin/`）一起，只更新已啟用方案用到的，不用手動拷文件；也可以另外添加任意 https 的 `.dict.yaml` 地址更新其他詞庫。該功能預設關閉，代碼開源可審計，正式版已發布，v3.3.14-bai2 為 Latest 正式版，即為預設下載版。fork 版還加了圖片剪貼板、截圖暫存提示等貼近主流輸入法習慣的功能。
 
 注意：fork 版與官方 Trime 簽名不同，不能覆蓋安裝。安裝前請先備份 Rime 使用者目錄，卸載官方版後再裝 fork 版。
 
 ## 更新機制
 
-GitHub Actions 每三天自動運行一次（也可手動觸發）：拉取白霜拼音最新詞庫 → 重新生成 → 與上一版對比 → 有變化才提交並發布 Release，說明中列出新增/移除詞數與新詞舉例。當前版本對應的上游提交記錄在 `.upstream-commit`。
+GitHub Actions 每三天自動運行一次（也可手動觸發）：拉取白霜拼音最新詞庫 → 重新生成 → 與上一版對比 → 有變化才提交並發布 Release，說明中列出新增/移除詞數與新詞舉例。當前版本對應的上游提交記錄在 `.upstream-commit`。每次更新同時生成簽名清單 `manifest.json`（含各詞庫文件的哈希與版本）及簽名 `manifest.json.sig`，供 Trime fork 的詞庫自動更新驗簽使用。
 
 ## 倉庫結構
 
 - `wubi86_frost.dict.yaml` — 生成的五筆詞組補充表
+- `pinyin/` — 白霜拼音詞庫（隨簽名清單分發）
+- `manifest.json` / `manifest.json.sig` — 簽名清單與簽名，詞庫自動更新的驗簽依據
 - `scripts/build_wubi_frost.py` — 轉換腳本（過濾規則、規模、權重映射都在這裡）
 - `data/char_codes.tsv` — 86 五筆單字主碼表（70,981 字）
 - `data/existing_words.txt` — 現有五筆詞庫已收錄詞條，生成時排除
