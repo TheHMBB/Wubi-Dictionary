@@ -1,0 +1,41 @@
+{
+  "version": "20261227",
+  "upstream_commit": "bd804bd6bc95c02b3b3dcc6e2018725841f13992",
+  "files": [
+    {
+      "path": "wubi86_frost.dict.yaml",
+      "sha256": "4b1379c64367ceed3b51603344b8991a000efebe9b980b759034552bebb012c5",
+      "size": 626980
+    },
+    {
+      "path": "pinyin/cn_dicts/8105.dict.yaml",
+      "sha256": "5a6bb545d07140406208728aeed70706e84279daeee132f10b069cd6387a042a",
+      "size": 99367
+    },
+    {
+      "path": "pinyin/cn_dicts/base.dict.yaml",
+      "sha256": "819cdc83e84889a6eebc4a97e46a6062ae5ab7733d056e38adccdc6479a3079c",
+      "size": 9937947
+    },
+    {
+      "path": "pinyin/cn_dicts/ext.dict.yaml",
+      "sha256": "be99d72f2155e45ef57aeb7936a58d44f90e7d4000925e949934f9d7b334ab5e",
+      "size": 7711375
+    },
+    {
+      "path": "pinyin/cn_dicts/others.dict.yaml",
+      "sha256": "e63fe7f50effa430c327d1450232ec4c06c6396b6a04ab13991499ad34275623",
+      "size": 149279
+    },
+    {
+      "path": "pinyin/cn_dicts/corrections.dict.yaml",
+      "sha256": "18161a6286a8751da2cae0777eafba3b8b4957dbacbe31ce2b3bfac90478cc2a",
+      "size": 6885
+    },
+    {
+      "path": "pinyin/essay.txt",
+      "sha256": "24a536267efc0b6c732d647415f13fe72ae8dd6b862410b734d2dfc41ff9ba21",
+      "size": 5887849
+    }
+  ]
+}
