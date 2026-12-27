@@ -35,7 +35,6 @@ jobs:
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           git -C rime-frost rev-parse HEAD > .upstream-commit
           python3 scripts/build_wubi_frost.py --frost-dir rime-frost --version "$VERSION"
-          python3 scripts/build_pinyin_mirror.py --frost-dir rime-frost --version "$VERSION"
 
       - name: Check for changes
         id: diff
@@ -50,13 +49,26 @@ jobs:
               WUBI_CHANGED=true
             fi
           fi
+          # Mirror only after the possible Wubi revert above, so the
+          # manifest hashes the exact file that will be committed.
+          # (Hashing before the revert shipped a manifest whose Wubi
+          # hash matched the discarded regenerated file.)
+          python3 scripts/build_pinyin_mirror.py --frost-dir rime-frost --version "$VERSION"
           # Pinyin mirror + manifest: manifest version/upstream lines
           # change every run, so compare file hashes inside it instead.
           PINYIN_CHANGED=false
           if [ -n "$(git status --porcelain -- pinyin)" ]; then
             PINYIN_CHANGED=true
           fi
-          if [ "$WUBI_CHANGED" = "false" ] && [ "$PINYIN_CHANGED" = "false" ]; then
+          # A manifest whose file hashes differ from the committed
+          # one must ship even when no dictionary changed (repairs a
+          # previously wrong hash); version/upstream churn alone
+          # does not count.
+          MANIFEST_CHANGED=false
+          if git diff -U0 -- manifest.json | grep -E '^[+-]' | grep -vE '^(\+\+\+|---)' | grep -vE '^[+-][[:space:]]*"(version|upstream_commit)"' | grep -q .; then
+            MANIFEST_CHANGED=true
+          fi
+          if [ "$WUBI_CHANGED" = "false" ] && [ "$PINYIN_CHANGED" = "false" ] && [ "$MANIFEST_CHANGED" = "false" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No dictionary changes."
             git checkout -- manifest.json .upstream-commit 2>/dev/null || true
