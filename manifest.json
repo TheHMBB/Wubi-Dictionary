@@ -1,9 +1,9 @@
 {
-  "version": "20261227",
-  "issued_at": 1798365705,
-  "expires_at": 1806141705,
+  "version": "20261228",
+  "issued_at": 1798449784,
+  "expires_at": 1806225784,
   "key_id": "bai1",
-  "upstream_commit": "bd804bd6bc95c02b3b3dcc6e2018725841f13992",
+  "upstream_commit": "8b244a30e747e7aa1ce3d720ff5351c82cf61ea9",
   "files": [
     {
       "path": "wubi86_frost.dict.yaml",
@@ -27,8 +27,8 @@
     },
     {
       "path": "pinyin/cn_dicts/others.dict.yaml",
-      "sha256": "e63fe7f50effa430c327d1450232ec4c06c6396b6a04ab13991499ad34275623",
-      "size": 149279
+      "sha256": "f09efb583a6568a6f1ac026313e95f4a16ab5d8061529b2266cddf6bd2cf18ca",
+      "size": 149525
     },
     {
       "path": "pinyin/cn_dicts/corrections.dict.yaml",
