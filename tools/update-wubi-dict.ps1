@@ -2,7 +2,9 @@
 # Checks GitHub for a newer wubi86_frost.dict.yaml; if changed, downloads,
 # validates, backs up the old file, replaces it and redeploys Weasel.
 # No change / any error: logs one line and exits quietly.
-# Intended to run hidden at logon via Task Scheduler.
+# Intended to run hidden at logon via Task Scheduler. Network calls retry
+# with backoff: at logon the network (or proxy) may not be ready yet, and a
+# single failed check would otherwise wait until the next logon.
 
 $ErrorActionPreference = 'Stop'
 $RimeDir   = Join-Path $env:APPDATA 'Rime'
@@ -28,13 +30,30 @@ try {
     if (-not (Select-String -Path $mainDict -Pattern 'wubi86_frost' -Quiet)) { exit 0 }
 
     $headers = @{ 'User-Agent' = 'Wubi-Dictionary-Updater' }
-    $remote = Invoke-RestMethod -Uri $ApiUrl -Headers $headers -TimeoutSec 15
+    $remote = $null
+    for ($attempt = 1; $attempt -le 4; $attempt++) {
+        try {
+            $remote = Invoke-RestMethod -Uri $ApiUrl -Headers $headers -TimeoutSec 30
+            break
+        } catch {
+            if ($attempt -eq 4) { throw }
+            Start-Sleep -Seconds (60 * $attempt)
+        }
+    }
     $remoteSha = $remote.sha
     $localSha = if (Test-Path $StatePath) { (Get-Content $StatePath -Raw).Trim() } else { '' }
     if ($remoteSha -eq $localSha) { exit 0 }   # already up to date
 
     $tmp = Join-Path $env:TEMP 'wubi86_frost.dict.yaml.new'
-    Invoke-WebRequest -Uri $RawUrl -Headers $headers -OutFile $tmp -TimeoutSec 60
+    for ($attempt = 1; $attempt -le 3; $attempt++) {
+        try {
+            Invoke-WebRequest -Uri $RawUrl -Headers $headers -OutFile $tmp -TimeoutSec 60
+            break
+        } catch {
+            if ($attempt -eq 3) { throw }
+            Start-Sleep -Seconds (60 * $attempt)
+        }
+    }
 
     # Validate before touching the live file: header + sane entry count.
     $content = Get-Content $tmp -Raw -Encoding UTF8
